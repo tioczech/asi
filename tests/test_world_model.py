@@ -341,13 +341,13 @@ def test_world_model_config_validates_all_public_fields_and_resources() -> None:
     assert type(config.action_dim) is int
     assert config.hidden_sizes == (4,)
     assert type(config.step_size) is float
+    assert WorldModelConfig(observation_dim=2, step_size=0.0).step_size == 0.0
 
     invalid = (
         {"observation_dim": True},
         {"n_actions": 2.5},
         {"action_dim": False},
         {"hidden_sizes": [4]},
-        {"step_size": 0.0},
         {"sparsity": float("nan")},
         {"leaky_relu_slope": 1.1},
         {"use_layer_norm": np.bool_(True)},

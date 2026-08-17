@@ -572,12 +572,19 @@ def test_config_canonicalizes_numpy_integer_family_and_complete_scalars() -> Non
         type(value) is float
         for value in (config.step_size, config.sparsity, config.leaky_relu_slope)
     )
+    assert (
+        ActionConditionedWorldModelConfig(
+            observation_dim=2,
+            n_actions=2,
+            step_size=0.0,
+        ).step_size
+        == 0.0
+    )
 
 
 @pytest.mark.parametrize(
     "overrides",
     [
-        {"step_size": 0.0},
         {"sparsity": -0.1},
         {"sparsity": 1.1},
         {"leaky_relu_slope": -0.1},
